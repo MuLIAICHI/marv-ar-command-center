@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marv — Command Center</title>
+    <meta name="description" content="Marv: your AI-powered second brain command center" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+    <!-- ── Welcome Screen ───────────────────────────────────── -->
+    <div id="welcome-screen">
+        <div class="welcome-content">
+            <div class="welcome-logo">
+                <div class="logo-orb">
+                    <div class="orb-ring"></div>
+                    <div class="orb-ring r2"></div>
+                    <div class="orb-ring r3"></div>
+                    <span class="orb-icon">⚡</span>
+                </div>
+            </div>
+            <h1 class="welcome-title">Welcome to <span class="accent">Marv</span></h1>
+            <p class="welcome-subtitle">Your Command Center</p>
+            <div class="welcome-features">
+                <span class="feature-tag">🖐️ Gesture Control</span>
+                <span class="feature-tag">🧠 AI Assistant</span>
+                <span class="feature-tag">📊 Knowledge Graph</span>
+            </div>
+            <p class="welcome-hint">Turn on the camera to begin</p>
+            <button id="btn-start" class="start-btn">
+                <span class="start-icon">📷</span>
+                <span>Activate Camera</span>
+            </button>
+            <p class="welcome-loading" id="loading-status"></p>
+        </div>
+        <div class="welcome-particles" id="particles"></div>
+    </div>
+
+    <!-- ── Main App (AR Mode) ───────────────────────────────── -->
+    <div id="app" class="hidden">
+        <!-- Fullscreen webcam background -->
+        <video id="webcam-video" autoplay muted playsinline></video>
+        <canvas id="webcam-canvas" style="display:none"></canvas>
+
+        <!-- SVG graph overlay (transparent) -->
+        <svg id="graph-svg"></svg>
+
+        <!-- Hand cursor indicator -->
+        <div id="hand-cursor" class="hand-cursor hidden">
+            <span class="cursor-dot"></span>
+            <span class="cursor-label" id="cursor-label"></span>
+        </div>
+
+        <!-- Top HUD bar -->
+        <header id="hud-top">
+            <div class="hud-left">
+                <div class="hud-logo">⚡</div>
+                <span class="hud-title">Marv</span>
+            </div>
+            <div class="hud-stats" id="stats"></div>
+            <div class="hud-right">
+                <button id="btn-mic" class="hud-btn" title="Toggle Microphone">🎙️</button>
+                <button id="btn-cam" class="hud-btn active" title="Toggle Camera">📷</button>
+                <div class="session-indicator" id="session-indicator">
+                    <span class="dot"></span>
+                    <span class="label">Offline</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Bottom HUD: transcript + input -->
+        <div id="hud-bottom">
+            <div id="transcript-log"></div>
+            <div id="input-area">
+                <input type="text" id="text-input" placeholder="Ask Marv anything..." autocomplete="off" />
+                <button id="btn-send" class="hud-btn">➤</button>
+            </div>
+        </div>
+
+        <!-- Folder legend -->
+        <div class="folder-legend" id="folder-legend"></div>
+
+        <!-- Floating node info panel -->
+        <div class="floating-panel" id="node-info" style="display:none">
+            <div class="panel-header">
+                <span id="node-info-title"></span>
+                <button class="panel-close"
+                    onclick="document.getElementById('node-info').style.display='none'">✕</button>
+            </div>
+            <div id="node-info-body"></div>
+        </div>
+
+        <!-- Gesture status -->
+        <div id="gesture-status" class="gesture-status">
+            <span id="gesture-icon">🖐️</span>
+            <span id="gesture-text">Initializing hand tracking...</span>
+        </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
